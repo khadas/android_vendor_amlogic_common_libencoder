@@ -261,3 +261,28 @@ cc_prebuilt_library_shared {
     },
     check_elf_files: false,
 }
+
+
+cc_prebuilt_library_shared {
+    name: "libmediaprocess_sw_hevc",
+        compile_multilib: "both",
+    vendor: true,
+    strip: {
+                none: true,
+    },
+    arch: {
+        //arm: {
+        //    srcs: ["lib/libjpegenc_api.so"],
+        //},
+        arm64: {
+            srcs: ["lib64/libmediaprocess_sw_hevc.so"],
+        },
+        x86: {
+            enabled: false,
+        },
+        x86_64: {
+            enabled: false,
+        },
+    },
+    check_elf_files: false,
+}
