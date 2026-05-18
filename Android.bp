@@ -23,7 +23,7 @@ cc_library_headers {
 
 cc_prebuilt_library_shared {
     name: "lib_amvenc",
-	compile_multilib: "both",
+    compile_multilib: "both",
     vendor: true,
     strip: {
         none: true,
@@ -276,6 +276,30 @@ cc_prebuilt_library_shared {
         //},
         arm64: {
             srcs: ["lib64/libmediaprocess_sw_hevc.so"],
+        },
+        x86: {
+            enabled: false,
+        },
+        x86_64: {
+            enabled: false,
+        },
+    },
+    check_elf_files: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libamvenc_tahoe",
+	compile_multilib: "both",
+    vendor: true,
+    strip: {
+		none: true,
+    },
+    arch: {
+        //arm: {
+        //    srcs: ["lib/libamvenc_tahoe.so"],
+        //},
+        arm64: {
+            srcs: ["lib64/libamvenc_tahoe.so"],
         },
         x86: {
             enabled: false,
